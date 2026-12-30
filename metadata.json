@@ -1,0 +1,8 @@
+{
+  "name": "SD Educational Toy Store",
+  "description": "Website thương mại điện tử đồ chơi gỗ giáo dục theo mô hình D2C cho SD Wooden Toys — đồ án học phần INE3060.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

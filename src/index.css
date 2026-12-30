@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #496B4A;
+  --color-forest-dark: #3A563B;
+  --color-sage: #A8B99B;
+  --color-sage-soft: #E8EDE4;
+  --color-cream: #F5EBDD;
+  --color-cream-soft: #FAF5EE;
+  --color-wood: #C89B6D;
+  --color-wood-dark: #A67B4F;
+  --color-charcoal: #343B32;
+  --color-charcoal-muted: #5C6459;
+
+  --font-heading: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --sd-shadow-sm: 0 2px 8px rgba(52, 59, 50, 0.06);
+  --sd-shadow-md: 0 4px 16px rgba(52, 59, 50, 0.09);
+  --sd-shadow-elevated: 0 8px 24px rgba(52, 59, 50, 0.12);
+  --sd-shadow-hover: 0 10px 28px rgba(73, 107, 74, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF5EE;
+    color: #343B32;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #496B4A;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm shadow utilities */
+.sd-shadow-sm {
+  box-shadow: var(--sd-shadow-sm);
+}
+
+.sd-shadow-md {
+  box-shadow: var(--sd-shadow-md);
+}
+
+.sd-shadow-elevated {
+  box-shadow: var(--sd-shadow-elevated);
+}
+
+/* Tactile button micro-interactions (150-220ms) */
+.sd-btn {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.sd-btn:not(:disabled):hover {
+  transform: translateY(-1.5px);
+  box-shadow: var(--sd-shadow-sm);
+}
+
+.sd-btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.sd-btn-primary {
+  box-shadow: 0 2px 8px rgba(73, 107, 74, 0.16);
+}
+
+.sd-btn-primary:not(:disabled):hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(73, 107, 74, 0.24);
+}
+
+.sd-btn-primary:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 6px rgba(73, 107, 74, 0.18);
+}
+
+/* Elevated cards with warm lift on hover */
+.sd-card {
+  box-shadow: var(--sd-shadow-sm);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.sd-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sd-shadow-hover);
+}
+
+.sd-card-static {
+  box-shadow: var(--sd-shadow-md);
+}
+
+/* Animated nav underline */
+.sd-nav-link {
+  position: relative;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  transition: color 180ms ease;
+}
+
+.sd-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: #A8B99B;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.sd-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.sd-nav-link-active::after {
+  background-color: #496B4A;
+  transform: scaleX(1);
+}
+
+/* Keyframes (compositor-friendly transform & opacity only) */
+@keyframes sdFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sdDropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sdModalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sdModalPanel {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sdToastEnter {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes sdCartBounce {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.2) translateY(-2px);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sdAddedPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.94);
+  }
+  75% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sdStepEnter {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sdSelectPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sdFloatSoft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+.animate-sd-enter {
+  animation: sdFadeUp 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sd-dropdown-enter {
+  animation: sdDropdownEnter 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sd-modal-backdrop {
+  animation: sdModalBackdrop 200ms ease both;
+}
+
+.sd-modal-panel {
+  animation: sdModalPanel 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sd-toast-enter {
+  animation: sdToastEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sd-cart-bounce {
+  animation: sdCartBounce 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-added-pop {
+  animation: sdAddedPop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-step-enter {
+  animation: sdStepEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sd-select-pop {
+  animation: sdSelectPop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sd-stagger {
+  animation: sdFadeUp 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Scroll reveal sections */
+.sd-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sd-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile menu smooth open/close */
+.sd-mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+.sd-mobile-drawer-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.sd-mobile-drawer > div {
+  overflow: hidden;
+}
+
+.animate-sd-float {
+  animation: sdFloatSoft 5.5s ease-in-out infinite;
+}
+
+.animate-sd-float-delayed {
+  animation: sdFloatSoft 6.5s ease-in-out 1.4s infinite;
+}
+
+.hover-sd-wiggle {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-sd-wiggle:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+/* Smooth subtle fade during instant language switch (never unmounts state) */
+.sd-lang-surface {
+  transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+}
+
+.sd-lang-switching {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sd-enter,
+  .animate-sd-float,
+  .animate-sd-float-delayed,
+  .sd-dropdown-enter,
+  .sd-modal-backdrop,
+  .sd-modal-panel,
+  .sd-toast-enter,
+  .sd-cart-bounce,
+  .sd-added-pop,
+  .sd-step-enter,
+  .sd-select-pop,
+  .sd-stagger {
+    animation: none !important;
+  }
+
+  .sd-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .sd-card,
+  .sd-btn,
+  .sd-btn-primary,
+  .sd-nav-link::after,
+  .sd-mobile-drawer,
+  .sd-lang-surface,
+  .hover-sd-wiggle {
+    transition: none !important;
+  }
+
+  .sd-lang-switching {
+    opacity: 1 !important;
+  }
+
+  .sd-card:hover,
+  .sd-btn:not(:disabled):hover,
+  .sd-btn-primary:not(:disabled):hover,
+  .hover-sd-wiggle:hover {
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EBDD;
+}
+::-webkit-scrollbar-thumb {
+  background: #A8B99B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #496B4A;
+}
